@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Tea // Premium</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <meta name="description" content="The hottest college gossip, live.">
+</head>
+
+<body>
+    <div class="app-background"></div>
+
+    <div class="app-layout">
+        <!-- Sidebar Navigation (Desktop) / Bottom (Mobile) -->
+        <nav class="sidebar">
+            <div class="nav-brand">
+                <div class="logo-mark">
+                    <span class="material-icons-round">local_fire_department</span>
+                </div>
+            </div>
+
+            <div class="nav-links">
+                <button class="nav-item active" data-target="home">
+                    <span class="material-icons-round">grid_view</span>
+                    <span>Feed</span>
+                </button>
+                <button class="nav-item" data-target="trending">
+                    <span class="material-icons-round">whatshot</span>
+                    <span>Trending</span>
+                </button>
+                <button class="nav-item" data-target="services">
+                    <span class="material-icons-round">category</span>
+                    <span>Services</span>
+                </button>
+                <button class="nav-item fab-btn" id="spill-btn">
+                    <span class="material-icons-round">add</span>
+                    <span>Spill</span>
+                </button>
+                <button class="nav-item" data-target="notifications">
+                    <span class="material-icons-round">notifications</span>
+                    <span class="badge-dot"></span>
+                    <span>Alerts</span>
+                </button>
+                <button class="nav-item" data-target="profile">
+                    <span class="material-icons-round">person</span>
+                    <span>Profile</span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="app-header">
+                <div class="header-center">
+                    <div class="main-logo">
+                        <span class="material-icons-round">bolt</span>
+                        <h1>CAMPUS<span class="highlight">TEA</span></h1>
+                    </div>
+                </div>
+                <div class="header-right">
+                    <div class="user-pill">
+                        <img src="https://ui-avatars.com/api/?name=User&background=6C63FF&color=fff" alt="User">
+                        <span id="header-balance">500</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Scroll Area -->
+            <div id="content-area" class="content-scroll">
+
+                <!-- HOME VIEW -->
+                <div id="view-home" class="view-section active">
+                    <!-- Trending Widget Section -->
+                    <section class="widget-section">
+                        <h3 class="section-title">Trending Rumors</h3>
+                        <div class="scrolling-widgets" id="trending-widgets">
+                            <!-- Widgets injected by JS -->
+                        </div>
+                    </section>
+
+                    <!-- Live Feed -->
+                    <section class="feed-section">
+                        <div class="feed-header">
+                            <h3 class="section-title">Live Gossip</h3>
+                            <div class="ad-banner-inline" id="header-ad">
+                                <!-- Ad injected -->
+                            </div>
+                        </div>
+                        <div id="feed-container">
+                            <!-- Gossip Cards injected by JS -->
+                        </div>
+                    </section>
+                </div>
+
+                <!-- SERVICES VIEW (Movies, Food, Rewards) -->
+                <div id="view-services" class="view-section" style="display: none;">
+                    <div class="services-container">
+                        <h2 class="page-title">Campus Services</h2>
+
+                        <!-- Tabs -->
+                        <div class="tabs-header">
+                            <button class="tab-btn active" data-tab="movies">Movies</button>
+                            <button class="tab-btn" data-tab="food">Food Court</button>
+                            <button class="tab-btn" data-tab="rewards">Rewards</button>
+                        </div>
+
+                        <!-- Movies Tab -->
+                        <div id="tab-movies" class="tab-content active">
+                            <div class="grid-layout" id="movies-grid"></div>
+                        </div>
+
+                        <!-- Food Tab -->
+                        <div id="tab-food" class="tab-content">
+                            <div class="list-layout" id="food-list"></div>
+                        </div>
+
+                        <!-- Rewards Tab -->
+                        <div id="tab-rewards" class="tab-content">
+                            <div class="cards-layout" id="rewards-grid"></div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+
+        <!-- Right Sidebar (Ads & Trending List) - Desktop Only -->
+        <aside class="right-sidebar">
+            <div class="ad-widget">
+                <span class="ad-label">Sponsored</span>
+                <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=300&q=80"
+                    alt="Ad">
+                <h4>Nike Air Max limited drop</h4>
+                <button class="ad-btn">Shop Now</button>
+            </div>
+
+            <div class="ad-widget">
+                <span class="ad-label">Sponsored</span>
+                <img src="https://images.unsplash.com/photo-1593121925328-369cc8459c08?auto=format&fit=crop&w=300&q=80"
+                    alt="Ad">
+                <h4>Spotify Premium Student</h4>
+                <button class="ad-btn">Get 50% Off</button>
+            </div>
+        </aside>
+    </div>
+
+    <!-- SPILL MODAL -->
+    <div id="spill-modal" class="modal-overlay">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3>Spill The Tea</h3>
+                <button class="close-modal"><span class="material-icons-round">close</span></button>
+            </div>
+            <div class="modal-body">
+                <input type="text" id="spill-title" class="spill-input" placeholder="What's the headline?">
+                <textarea id="spill-content" class="spill-textarea"
+                    placeholder="Give us the juicy details..."></textarea>
+                <div class="tag-selector">
+                    <span class="tag" onclick="this.classList.toggle('selected')">Drama</span>
+                    <span class="tag" onclick="this.classList.toggle('selected')">Events</span>
+                    <span class="tag" onclick="this.classList.toggle('selected')">Confession</span>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="post-btn" id="submit-spill">Post Anonymously</button>
+            </div>
+        </div>
+    </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
